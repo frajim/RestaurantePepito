@@ -305,6 +305,13 @@
 
 /* Responsive index */
 @media (max-width: 900px) {
+
+    .fotop2{
+        display: none;
+    }
+    .contenidop2{
+        color:var(--texto-enlaces);
+    }
     .grid-p4 {
         grid-template-columns: 1fr;
     }

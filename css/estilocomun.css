@@ -96,7 +96,7 @@ main {
     text-align: center;
     background-color: var(--fondo-web);
     color: var(--texto-enlaces);
-    padding: 25px 5%;
+    padding: 25px 5% ;
     border-top: 1px solid var(--borde);
 }
 
@@ -115,7 +115,10 @@ main {
 
     .menupag {
         border-top:1px solid #6a0303;
+        padding-top: 10px;
         gap: 4px;
         flex-direction: column;
+        width: 60%;     /* El borde ocupará solo este ancho */
+        margin: 0 auto; /* Lo centra */
     }
 }
