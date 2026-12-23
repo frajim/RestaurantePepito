@@ -1,0 +1,124 @@
+:root {
+    /* UN SOLO fondo para toda la web */
+    --fondo-web: #141414;
+    --fondo-tarjeta: #1F1F1F;
+    --borde: rgba(255, 255, 255, 0.08);
+    --texto-principal: #EAEAEA;
+    --texto-titulos: #FFFFFF;
+    --texto-enlaces: #B5B5B5;
+    --acento-rojo: #C0392B;
+
+    /* Escala de tamaños unificada */
+    --h1: 3.5rem;
+    --h2: 2.5rem;
+    --texto-base: 1.4rem;
+    --texto-medio: 1.1rem;
+    --texto-peque: 0.95rem;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--fondo-web);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--texto-titulos);
+    margin-bottom: 0.5rem;
+}
+
+h1 { font-size: var(--h1); }
+h2, h3 { font-size: var(--h2); }
+p, a { font-size: var(--texto-base); }
+
+/* Estructura general */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    background-color: var(--fondo-web);
+}
+
+.header {
+    grid-area: header;
+    display: grid;
+    grid-template-areas: "titulopag menupag";
+    grid-template-columns: 1fr 2fr;
+    align-items: end;
+    padding: 25px 5% 20px;
+    background-color: var(--fondo-web);
+}
+
+.titulopag {
+    grid-area: titulopag;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.menupag {
+    grid-area: menupag;
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.menupag a {
+    text-decoration: none;
+    color: var(--texto-enlaces);
+    transition: color 0.2s ease;
+}
+
+.menupag a:hover {
+    color: var(--acento-rojo);
+}
+
+main {
+    grid-area: main;
+    background-color: var(--fondo-web);
+    border-top: 2px solid var(--acento-rojo);
+}
+
+/* Footer */
+.footer {
+    grid-area: footer;
+    text-align: center;
+    background-color: var(--fondo-web);
+    color: var(--texto-enlaces);
+    padding: 25px 5% ;
+    border-top: 1px solid var(--borde);
+}
+
+.footer p {
+    font-size: var(--texto-peque);
+}
+
+/* Responsive común */
+@media (max-width: 800px) {
+    .header {
+        grid-template-columns: 1fr;
+        grid-template-areas: "titulopag" "menupag";
+        gap: 15px;
+        text-align: center;
+    }
+
+    .menupag {
+        border-top:1px solid #6a0303;
+        padding-top: 10px;
+        gap: 4px;
+        flex-direction: column;
+        width: 60%;     /* El borde ocupará solo este ancho */
+        margin: 0 auto; /* Lo centra */
+    }
+}
